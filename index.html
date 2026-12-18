@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head lang="en">
+        <meta charset="UTF-8" content="width=device-width, initial-scale=1.0">
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');</style>
+        <link rel="stylesheet" href="css\mainStyle.css">
+        <title>Pixel Mini Timer App</title>
+    </head>
+    <body>
+        <div class="titlebar"><li><label>Pixel Mini Timer App</label></li></div>
+
+        <div class="navbar"> 
+            <ul>
+                <li><button id="menubars" onclick="navbarToggle()">☰</button></li>
+                <li><a class="link" id="timerLink"><span class="icon">⏱</span><span class="icon-label">TIMERS</span></a></li>
+                <li><a class="link" id="alarmLink"><span class="icon">🕭</span><span class="icon-label">ALARMS</span></a></li>
+                <li><a class="link" id="editLink"><span class="icon">✎</span><span class="icon-label">PRESETS</span></a></li>
+                <li><a class="link" id="settingLink"><span class="icon">⛯</span><span class="icon-label">SETTINGS</span></a></li>
+            </ul>
+        </div>
+
+        <div class="timerContainer">
+            <div class="topbar">
+                TIMERS
+                <button id="tableAppearance">☷</button>
+            </div>
+            <table id="timersTable">
+                <thead></thead>
+                <tbody>
+                    <tr id="addTimer">
+                        <td>New Timer</td>
+                        <td><button id="addPresets">Preset</button></td>
+                        <td><button id="addCustom">Custom</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="presetsContainer">
+            <div class="topbar">PRESETS</div>
+            <table id="presetsTable">
+                <thead>
+                    <tr>
+                        <th>Preset Name</th>
+                        <th>Preset Time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="presetList">
+                    <tr id="presetInfoEnter">
+                        <td><input type="text" id="presetName" placeholder="Preset Name" maxlength="20" required></td>
+                        <td><input type="text" id="presetTime" placeholder="HH:MM:SS" maxlength="8" required></td>
+                        <td><button id="addPresetButton">Add Preset</button></td>
+                    </tr>
+                    <!--Preset list will be populated here--> 
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alarmsContainer">
+            <div class="topbar">ALARMS</div>
+            <table id="alarmsTable">
+                <thead>
+                    <tr>
+                        <th>Alarm Name</th>
+                        <th>Alarm File</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input tpye="text" id="alarmName" maxlength="20" required></td>
+                        <td><input type="file" id="alarmFile" accept="audio/" required></td>
+                        <td><button id="addAlarmButton">Add Alarm</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="settings">
+            <h1 style="padding: 10px;">SETTINGS</h1>
+            <label>Color Selection <input type="color" class="right-align" id="themeSelection"></label>
+            <label>Color Mode <button class="right-align" id="colorMode">Dark Mode</button></label>
+            <label>Reset Color Settings <button class="right-align" id="colorReset">RESET</button></label>
+            <label>Clear All Presets <button class="right-align" onclick="">CLEAR</button></label>
+            <label>Clear All Alarms <button class="right-align" onclick="">CLEAR</button></label>
+        </div>
+        <script src="js\visuals.js"></script>
+    </body>
+</html>

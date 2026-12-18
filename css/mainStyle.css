@@ -1,0 +1,196 @@
+/*
+App is supposed to be 615w x 500h
+00: CSS Variables
+01: Layouts
+02: Color
+03: Font
+04: Nice Decoration
+*/
+
+/*00*/
+:root{
+    --dark-mode-bg:#000000;
+    --light-mode-bg:rgb(255, 255, 255);
+    --system-theme:#c76e06FF;
+
+    --current-mode: var(--light-mode-bg);
+    --current-click: var(--dark-mode-bg);
+    --current-theme: var(--system-theme);
+}
+
+:root.darkmode{
+    --current-mode: var(--dark-mode-bg);
+    --current-click: var(--light-mode-bg);
+    --current-theme: var(--system-theme);
+}
+
+/*================================================*/
+html *{font-family: "Press Start 2P", system-ui;}
+
+body{
+    user-select: none;
+    margin:0px;
+    overflow-x: hidden; /* Hide horizontal scrollbar */
+    width: 615px;
+    height:500px;
+    border-style: solid;
+    border-color: var(--current-theme);
+    background-color: var(--current-mode);
+    color: var(--current-theme);
+}
+
+button{
+    border-style: none;
+    background-color: var(--current-mode);
+    color:var(--current-theme)
+}
+
+button:hover{
+    background-color: var(--current-theme);
+    color:var(--current-mode);
+}
+
+button:active{color:var(--current-click)}
+
+.titlebar{
+    position:fixed;
+    top:0px;
+    left:0px;
+    width:615px;
+    height:25px;
+    border-style: solid;
+    border-color: var(--current-theme);
+}
+
+.titlebar li{
+    padding:5px;
+}
+
+.topbar{
+    padding:5px;
+    height:50px;
+    border-style: solid;
+    border-color: var(--current-theme);
+    font-size:30px;
+}
+
+.timerContainer{
+    position:fixed;
+    top:28px;
+    left:33px;
+    width:586px;
+    height:475px;
+    overflow: auto;
+}
+
+.presetsContainer{
+    display:none;
+    position:fixed;
+    top:28px;
+    left:33px;
+    width:586px;
+    height:475px;
+}
+
+.alarmsContainer{
+    display:none;
+    position:fixed;
+    top:28px;
+    left:33px;
+    width:586px;
+    height:475px;
+}
+
+#timersTable, #alarmsTable, #presetsTable{
+    text-align: left;
+    border-collapse: collapse;
+    
+    width:100%;
+    
+}
+
+#timersTable tr, #alarmsTable tr, #presetsTable tr{
+    border-bottom:1px solid var(--current-theme);
+    font-size:15px;
+}
+
+tr:hover{
+    background-color: var(--current-theme);
+    color: var(--current-mode);
+}
+
+.settings{
+    display:none;
+    position:fixed;
+    top:30px;
+    left:34px;
+    width:585px;
+    height:400px;
+    padding: 10px 40px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.right-align{float: right;}
+.settings label{padding:10px; width:100%;}
+.settings label:hover{
+    background-color: var(--current-theme);
+    color:var(--current-mode)
+}
+.settings, .settings label {
+    box-sizing: border-box;
+}
+
+/*================Navbar effects and stuff ig===========*/
+.navbar{
+    position:fixed;
+    top:26px;
+    left:0%;
+    width: 30px;
+    height:475px;
+    overflow-x: hidden;
+    border-style: solid;
+    border-color: var(--current-theme);
+    background-color: var(--current-mode);
+    transition: width 0.3s ease-in-out;
+    z-index: 4;
+}
+
+.navbar ul{
+    list-style-type:none;
+    margin:0;
+    left:0%;
+    padding:0px;
+}
+
+.navbar ul li{position: relative; padding:3px;}
+
+.navbar a{
+    position:relative;
+    display:block;
+    white-space: nowrap;
+    padding:6px;
+    text-decoration: none;
+    color:var(--current-theme);
+}
+
+.navbar a:active{
+    background-color: var(--current-theme);
+    color:var(--current-click);
+}
+.navbar a:hover:not(:active){
+    background-color: var(--current-theme);
+    color:var(--current-mode);
+}
+
+.link .icon-label{
+    padding: 10px;
+    opacity: 0;
+    pointer-events: none;
+}
+.navbar.is-open{width:180px;}
+
+.navbar.is-open .link .icon-label{
+    opacity: 100%;
+    pointer-events: all;
+}
